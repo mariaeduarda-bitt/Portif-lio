@@ -449,6 +449,66 @@ h2.pj-title em { color: var(--pink2); font-style: italic; font-family: 'Playfair
 .pj-arr { font-size: 1.3rem; color: var(--g2); transition: color 0.2s, transform 0.2s; flex-shrink: 0; }
 .pj-row:hover .pj-arr { color: var(--pink2); transform: translate(3px, -3px); }
 
+/* ===== CARROSSEL ===== */
+.carousel {
+  position: relative;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+.carousel-slide {
+  min-width: 100%;
+  position: relative;
+}
+.carousel-slide img {
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.carousel-slide img:hover {
+  transform: scale(1.03) translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s;
+}
+.carousel-btn:hover { background: var(--pink2); }
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--g2);
+  transition: background 0.2s;
+}
+.dot.active { background: var(--pink2); }
+
 #contato { padding: 120px 52px; background: var(--pink3); position: relative; overflow: hidden; }
 .ct-bg-q { position: absolute; left: -30px; top: -80px; font-family: 'Playfair Display', Georgia, serif; font-size: 500px; color: rgba(242,184,198,0.2); line-height: 1; pointer-events: none; user-select: none; }
 .ct-inner { max-width: 700px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
@@ -613,10 +673,10 @@ footer p { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
       <div class="s-eyebrow">sobre mim</div>
       <h2 class="s-title">Quem sou eu?<span>uma dev apaixonada pelo que faz.</span></h2>
       <div class="s-divider">&#10022; &#10022; &#10022;</div>
-      <p class="s-p">Ola! Sou <strong>Maria Eduarda</strong>, estudante tecnica em informatica apaixonada por transformar ideias em experiencias que as pessoas realmente usam.</p>
-      <div class="s-quote"><p>"Codigo e como design &mdash; os melhores resultados aparecem quando voce combina logica com criatividade."</p></div>
+      <p class="s-p">Ola! Sou <strong>Maria Eduarda</strong>, estudante técnica em informática apaixonada por transformar ideias em experiencias que as pessoas realmente usam.</p>
+      <div class="s-quote"><p>"Codigo e como design &mdash; os melhores resultados aparecem quando você combina logica com criatividade."</p></div>
       <p class="s-p">Comecei com <strong>HTML e CSS</strong>, encantada em ver uma pagina ganhando vida do zero. Depois veio o <strong>Java</strong> com orientacao a objetos. Hoje exploro <strong>Python</strong> e curto muito <strong>Web Design</strong>.</p>
-      <p class="s-p">Uso <strong>GitHub</strong> para versionar projetos e sou detalhista: nao paro enquanto nao fica do jeito que imaginei.</p>
+      <p class="s-p">Uso <strong>GitHub</strong> para versionar projetos e sou detalhista: não paro enquanto não fica do jeito que imaginei.</p>
       <div class="chip-row">
         <span class="chip filled">Java</span>
         <span class="chip filled">HTML</span>
@@ -649,15 +709,106 @@ footer p { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
 
 <section id="projetos">
   <div class="pj-bg-text">WORK</div>
+
   <div class="pj-header reveal">
     <div class="pj-eyebrow">projetos</div>
     <h2 class="pj-title">O que ja<br><em>desenvolvi</em></h2>
   </div>
+
   <div class="pj-list">
-    <div class="pj-row reveal"><div class="pj-num">01</div><div class="pj-info"><h3>Pagina Web Pessoal</h3><p>Meu primeiro site do zero &mdash; estrutura semantica, estilizacao e responsividade.</p></div><div class="pj-tags"><span class="pj-tag">HTML</span><span class="pj-tag">CSS</span></div><div class="pj-arr">&#8599;</div></div>
-    <div class="pj-row reveal"><div class="pj-num">02</div><div class="pj-info"><h3>Sistema em Java</h3><p>Projeto do curso tecnico &mdash; OOP, classes, metodos e heranca na pratica.</p></div><div class="pj-tags"><span class="pj-tag">Java</span><span class="pj-tag">OOP</span></div><div class="pj-arr">&#8599;</div></div>
-    <div class="pj-row reveal"><div class="pj-num">03</div><div class="pj-info"><h3>Scripts em Python</h3><p>Explorando Python &mdash; logica, estruturas de dados e pequenas automacoes.</p></div><div class="pj-tags"><span class="pj-tag">Python</span></div><div class="pj-arr">&#8599;</div></div>
-    <div class="pj-row reveal"><div class="pj-num">04</div><div class="pj-info"><h3>Layout Web Design</h3><p>Layouts visuais com foco em hierarquia, tipografia e experiencia do usuario.</p></div><div class="pj-tags"><span class="pj-tag">Web Design</span><span class="pj-tag">CSS</span></div><div class="pj-arr">&#8599;</div></div>
+
+    <!-- PROJETO 1: Site Floricultura -->
+    <div class="pj-row reveal">
+      <div class="pj-num">01</div>
+      <div class="pj-info">
+        <h3>Site Floricultura Encanto</h3>
+        <p>Meu primeiro site completo &mdash; estrutura semantica, estilizacao e responsividade.</p>
+        <div class="pj-tags"><span class="pj-tag">HTML</span><span class="pj-tag">CSS</span><span class="pj-tag">Web Design</span></div>
+        <div class="carousel">
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="floricultura1.jpg" alt="Site Floricultura 1"></div>
+            <div class="carousel-slide"><img src="floricultura2.jpg" alt="Site Floricultura 2"></div>
+          </div>
+          <button class="carousel-btn prev" onclick="moverCarrossel(this, -1)">&#8592;</button>
+          <button class="carousel-btn next" onclick="moverCarrossel(this, 1)">&#8594;</button>
+          <div class="carousel-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </div>
+      <div class="pj-arr">&#8599;</div>
+    </div>
+
+    <!-- PROJETO 2: Posts Instagram -->
+    <div class="pj-row reveal">
+      <div class="pj-num">02</div>
+      <div class="pj-info">
+        <h3>Posts Instagram &mdash; Floricultura Encanto</h3>
+        <p>Posts criados para o Instagram do site &mdash; design grafico, identidade visual e criacao de conteudo.</p>
+        <div class="pj-tags"><span class="pj-tag">Design</span><span class="pj-tag">Instagram</span><span class="pj-tag">Canva</span></div>
+        <div class="carousel">
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="post1.jpg" alt="Post 1"></div>
+            <div class="carousel-slide"><img src="post2.jpg" alt="Post 2"></div>
+            <div class="carousel-slide"><img src="post3.jpg" alt="Post 3"></div>
+          </div>
+          <button class="carousel-btn prev" onclick="moverCarrossel(this, -1)">&#8592;</button>
+          <button class="carousel-btn next" onclick="moverCarrossel(this, 1)">&#8594;</button>
+          <div class="carousel-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </div>
+      <div class="pj-arr">&#8599;</div>
+    </div>
+
+    <!-- PROJETO 3: Java -->
+    <div class="pj-row reveal">
+      <div class="pj-num">03</div>
+      <div class="pj-info">
+        <h3>Sistema em Java</h3>
+        <p>Projeto do curso tecnico &mdash; OOP, classes, metodos e heranca na pratica.</p>
+        <div class="pj-tags"><span class="pj-tag">Java</span><span class="pj-tag">OOP</span></div>
+      </div>
+      <div class="pj-arr">&#8599;</div>
+    </div>
+
+    <!-- PROJETO 4: Python -->
+    <div class="pj-row reveal">
+      <div class="pj-num">04</div>
+      <div class="pj-info">
+        <h3>Scripts em Python</h3>
+        <p>Explorando Python &mdash; logica, estruturas de dados e pequenas automacoes.</p>
+        <div class="pj-tags"><span class="pj-tag">Python</span></div>
+      </div>
+      <div class="pj-arr">&#8599;</div>
+    </div>
+
+    <!-- PROJETO 5: Web Design -->
+    <div class="pj-row reveal">
+      <div class="pj-num">05</div>
+      <div class="pj-info">
+        <h3>Layout Web Design</h3>
+        <p>Layouts visuais com foco em hierarquia, tipografia e experiencia do usuario.</p>
+        <div class="pj-tags"><span class="pj-tag">Web Design</span><span class="pj-tag">CSS</span></div>
+      </div>
+      <div class="pj-arr">&#8599;</div>
+    </div>
+
+    <!-- PROJETO 6: Manutencao e Redes -->
+    <div class="pj-row reveal">
+      <div class="pj-num">06</div>
+      <div class="pj-info">
+        <h3>Manutencao, Redes e Infraestrutura</h3>
+        <p>Conhecimentos adquiridos no curso tecnico em informatica &mdash; manutencao de computadores, configuracao de redes e infraestrutura de TI.</p>
+        <div class="pj-tags"><span class="pj-tag">Redes</span><span class="pj-tag">Manutencao</span><span class="pj-tag">TI</span></div>
+      </div>
+      <div class="pj-arr">&#8599;</div>
+    </div>
+
   </div>
 </section>
 
@@ -754,6 +905,20 @@ function type() {
   setTimeout(type, deleting ? 55 : 100);
 }
 setTimeout(type, 1000);
+
+// ===== CARROSSEL =====
+function moverCarrossel(btn, direcao) {
+  var carousel = btn.parentElement;
+  var track = carousel.querySelector('.carousel-track');
+  var slides = carousel.querySelectorAll('.carousel-slide');
+  var dots = carousel.querySelectorAll('.dot');
+  var atual = parseInt(carousel.getAttribute('data-atual') || '0');
+  atual = (atual + direcao + slides.length) % slides.length;
+  carousel.setAttribute('data-atual', atual);
+  track.style.transform = 'translateX(-' + (atual * 100) + '%)';
+  dots.forEach(function(d) { d.classList.remove('active'); });
+  dots[atual].classList.add('active');
+}
 </script>
 
 </body>
